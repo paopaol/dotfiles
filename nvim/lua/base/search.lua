@@ -138,8 +138,9 @@ M.project_tree_focus = function()
   vim.cmd(string.format("silent :Neotree action=focus  position=left toggle=true reveal %s", rootdir()))
 end
 
-M.lsp_calltree = function()
-  vim.lsp.buf.incoming_calls()
+-- 递归展开的调用关系树，见 base/call_tree.lua
+M.lsp_calltree = function(direction)
+  return require("base.call_tree")(direction or "incoming")
 end
 
 local exploer_dir = function(dir)

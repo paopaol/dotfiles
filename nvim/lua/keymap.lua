@@ -319,10 +319,12 @@ wk.add({
 
 wk.add({
   { "<leader>c",  group = "code" },
-  { "<leader>cr", vim.lsp.buf.rename,          desc = "rename" },
-  { "<leader>cp", search.project_live_symbols, desc = "workspace_symbolf" },
-  { "<leader>ce", search.document_diagnostics, desc = "document diagnostics" },
-  { "<leader>cE", search.project_diagnostics,  desc = "workspace diagnostics" },
+  { "<leader>cr", vim.lsp.buf.rename,                             desc = "rename" },
+  { "<leader>cp", search.project_live_symbols,                    desc = "workspace_symbolf" },
+  { "<leader>ce", search.document_diagnostics,                    desc = "document diagnostics" },
+  { "<leader>cE", search.project_diagnostics,                     desc = "workspace diagnostics" },
+  { "<leader>cc", function() search.lsp_calltree("incoming") end, desc = "calltree callers" },
+  { "<leader>cC", function() search.lsp_calltree("outgoing") end, desc = "calltree callees" },
 })
 
 wk.add({
@@ -330,14 +332,6 @@ wk.add({
   { "<leader>rr", task_run,                desc = "run" },
   { "<leader>rs", command("AsyncStop"),    desc = "async stop" },
   { "<leader>re", command("AsyncTask -e"), desc = "async tas edit" },
-})
-
-wk.add({
-  { "<leader>,",   group = "all-major" },
-  { "<leader>,c",  search.lsp_calltree,         desc = "calltree" },
-  { "<leader>,p",  search.project_live_symbols, desc = "workspace_symbolf" },
-  { "<leader>,e",  search.document_diagnostics, desc = "document diagnostics" },
-  { "<leader>,tt", command("Translate"),        desc = "translate" },
 })
 
 wk.add({

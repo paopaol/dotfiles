@@ -25,3 +25,5 @@ bind n next-window
 set-option -ga terminal-overrides ",*256col*:RGB"
 set -g allow-passthrough on
 set -g set-clipboard on
+
+bind -T copy-mode MouseDragEnd1Pane send-keys -X copy-selection

@@ -11,8 +11,6 @@ plugins=(
 
 source $ZSH/oh-my-zsh.sh
 
-alias gf=gf
-
 . "$HOME/.local/bin/env"
 
 if [ -x /usr/bin/dircolors ]; then

@@ -1,20 +1,4 @@
----@brief
----
---- https://github.com/clice-io/clice
---- Clice is a next-generation language server for modern C++, focused on performance and code intelligence
----
---- Commands:
---- - `:LspCliceShowContext`, `:LspCliceSwitchContext`, `:LspCliceResetContext`: show, choose or
----   reset the compilation context of the buffer: the source file a header compiles in, or the
----   compile command of a source file listed with several.
---- - `:LspCliceSwitchConfiguration`: select the build configuration (the `configuration` tags of
----   the `clice.toml` rules) clice runs from its next start.
---- - `:LspCliceRefactor {kind}`: apply the refactoring of a code action kind at the cursor, such as
----   `refactor.rewrite.populateSwitch`, offering a choice when several apply.
---- - `:LspCliceSwitchSourceHeader`: open the file the buffer pairs with — a header's source, a
-
----   source's header, a module's interface or implementation — or pick one when several qualify.
-
+-- https://github.com/clice-io/clice
 ---@param client vim.lsp.Client
 ---@param bufnr integer
 ---@param method string
@@ -33,12 +17,9 @@ local function request(client, bufnr, method, params, on_result)
   end
 end
 
---- Every page of the buffer's contexts, all from one listing epoch.
 ---@param client vim.lsp.Client
-
 ---@param bufnr integer
 ---@param on_contexts fun(contexts: table[], epoch: integer)
-
 local function query_contexts(client, bufnr, on_contexts)
   local uri = vim.uri_from_bufnr(bufnr)
   local contexts, epoch = {}, nil
@@ -62,7 +43,6 @@ local function query_contexts(client, bufnr, on_contexts)
 end
 
 ---@param client vim.lsp.Client
-
 ---@param bufnr integer
 local function show_context(client, bufnr)
   request(client, bufnr, "clice/currentContext", { uri = vim.uri_from_bufnr(bufnr) }, function(current)
@@ -134,7 +114,6 @@ end
 
 ---@param client vim.lsp.Client
 ---@param bufnr integer
-
 local function switch_configuration(client, bufnr)
   local uri = vim.uri_from_bufnr(bufnr)
   request(client, bufnr, "clice/listConfigurations", { uri = uri }, function(list)
@@ -171,7 +150,6 @@ local function switch_configuration(client, bufnr)
 end
 
 ---@param client vim.lsp.Client
-
 ---@param bufnr integer
 local function switch_source_header(client, bufnr)
   request(client, bufnr, "clice/counterparts", { uri = vim.uri_from_bufnr(bufnr) }, function(result)
@@ -200,43 +178,37 @@ end
 
 ---@type vim.lsp.Config
 return {
-  -- 把 clice 主进程绑定到 0、1 号核心，worker 子进程继承亲和性，CPU 占用上限 2 核
+  -- taskset 绑 0、1 核，worker 子进程继承亲和性，CPU 上限 2 核
   -- Windows 没有 taskset（clice 本身也不在 Windows 启用）
   cmd = vim.fn.has("win32") == 1 and { "clice", "serve" } or { "taskset", "-c", "0,1", "clice", "serve" },
   filetypes = { "c", "cpp", "cuda" },
 
   root_markers = { ".projectile" },
 
-  -- rules 的相对路径（compile_commands 的 "build"）以项目根为锚点。无根文件
-  -- （如 /usr/include 下的系统头文件）无法应用规则，clice 会每次挂出提示；
-  -- 这类文件本来也用不上编译数据库，干脆不启动 clice
   workspace_required = true,
 
   init_options = {
+    cache_dir = "build/.clice",
+    cache = {
+      pch_size = "1G",
+      pcm_size = "1G",
+    },
     diagnostics = {
-      -- .clang-tidy 的 bugprone-* 带进几个编辑器内太慢的 check（如 bugprone-signed-bitwise），
-      -- clice 默认跳过但仍会每次提示；这里明确不跑，全量检查交给 clice lint / CI
+      -- bugprone-* 中有编辑器内太慢的 check（如 bugprone-signed-bitwise），
+      -- clice 默认跳过但每次提示，显式关掉，全量检查交给 clice lint / CI
       slow_clang_tidy_checks = false,
     },
     code_completion = {
-      -- 参数 snippet 只对逐个列出的重载生效，必须关掉重载合并（默认 true）
       bundle_overloads = false,
     },
-    -- 响应优先、后台让路：前台保持并行，后台索引串行并推迟启动
     workers = {
-      -- 保持打开文件编译、回答请求的 worker 数；2 个时两个文档的请求不互相排队
       foreground = 2,
-      -- 后台索引同时最多编译 1 个文件
       background = 1,
-      -- 编译 worker 总数上限 2：后台索引 1 个 + 前台 PCH/补全 1 个
       max = 2,
-      -- 最后一次编辑/请求后等 8 秒再开始后台索引，避免抢前台响应
       background_delay_ms = 8000,
     },
-    -- 全局规则：编译库只认 <项目根>/build，不再搜索根目录和一级子目录。
-    -- initializationOptions 里的 rules 对所有项目生效，无需每个项目放 clice.toml
     rules = {
-      { compile_commands = { "build" } },
+      { compile_commands = { "build" }, readonly = "auto" },
     },
   },
   on_attach = function(client, bufnr)
