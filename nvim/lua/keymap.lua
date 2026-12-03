@@ -543,7 +543,7 @@ wk.add({
   },
   {
     "<localleader>tt",
-    ":Translate<cr>",
+    ":TranslateW<cr>",
     desc = "Translate",
     mode = { "v" },
     silent = true,

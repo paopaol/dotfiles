@@ -72,7 +72,7 @@
   "vim-textobj-anyblock": { "branch": "master", "commit": "a8517f7a7a2fc210a5ef774857b0b5aa66d1c1ea" },
   "vim-textobj-user": { "branch": "master", "commit": "41a675ddbeefd6a93664a4dc52f302fe3086a933" },
   "vim-toml": { "branch": "main", "commit": "da051b7c23bad3c52d18886203c594739780ec09" },
-  "vim-translator": { "branch": "master", "commit": "48355f4531c494428d0ccc51bf57c2918be66d3c" },
+  "vim-translator": { "branch": "master", "commit": "b442af9855a534293a293fea8267d704d86e773c" },
   "vim-visual-multi": { "branch": "master", "commit": "a6975e7c1ee157615bbc80fc25e4392f71c344d4" },
   "visual_studio_code": { "branch": "master", "commit": "ff7fd467e6c82bd1e062d64f60428cf36b0e99c6" },
   "which-key.nvim": { "branch": "main", "commit": "3aab2147e74890957785941f0c1ad87d0a44c15a" },

@@ -118,7 +118,7 @@ return {
   },
 
   {
-    "voldikss/vim-translator",
+    "paopaol/vim-translator",
     event = "VeryLazy",
     config = function()
       vim.g.translator_default_engines = { "google" }
