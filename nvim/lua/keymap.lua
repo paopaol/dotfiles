@@ -65,7 +65,7 @@ local function command(cmd)
 end
 
 local function reload_config()
-  vim.cmd("source " .. vim.fn.stdpath("config") .. "/init.lua")
+  vim.cmd([[restart]])
 end
 
 local qf_next = function()
@@ -273,12 +273,13 @@ wk.add({
 
 wk.add({
   { "<leader>g",  group = "git" },
-  { "<leader>gP", command("Git pull"),  desc = "git pull",   mode = "n" },
-  { "<leader>gb", command("Git blame"), desc = "git blame",  mode = "n" },
-  { "<leader>gd", search.git_diff,      desc = "git diff",   mode = "n" },
-  { "<leader>gg", command("Neogit"),    desc = "git status", mode = "n" },
-  { "<leader>gl", command("Neogit log"), desc = "git log",    mode = "n" },
-  { "<leader>gp", command("Git push"),  desc = "git push",   mode = "n" },
+  { "<leader>gP", command("Git pull"),     desc = "git pull",         mode = "n" },
+  { "<leader>gb", command("Git blame"),    desc = "git blame",        mode = "n" },
+  { "<leader>gd", search.git_diff,         desc = "git diff",         mode = "n" },
+  { "<leader>gD", command("DiffviewOpen"), desc = "git diff current", mode = "n" },
+  { "<leader>gg", command("Neogit"),       desc = "git status",       mode = "n" },
+  { "<leader>gl", command("Neogit log"),   desc = "git log",          mode = "n" },
+  { "<leader>gp", command("Git push"),     desc = "git push",         mode = "n" },
 })
 
 wk.add({
