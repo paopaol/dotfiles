@@ -28,3 +28,15 @@ if [ -d "$FNM_PATH" ]; then
   export PATH="$FNM_PATH:$PATH"
   eval "$(fnm env --shell zsh)"
 fi
+
+# fzf 全局布局：与 zi 一致（输入框在上、方块边框、底部 45% 弹窗）
+export FZF_DEFAULT_OPTS='--layout=reverse --border=sharp --height=45% --info=inline --bind=ctrl-z:ignore,btab:up,tab:down --cycle --keep-right --preview-window=down,30%,sharp'
+
+# 交互式 kill -9：fzf 选进程，Tab 多选，Enter 发送
+k9() {
+  local pids
+  pids=$(ps -eo pid,args --no-headers | fzf -m --exact \
+    --header='Tab 多选 / Enter kill -9' \
+    --preview='ps -o pid,ppid,user,pcpu,pmem,etime,args -p {1}' | awk '{print $1}')
+  [[ -n $pids ]] && kill -9 ${(f)pids}
+}
