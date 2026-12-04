@@ -6,8 +6,6 @@ M.SubProjectFiles = function()
 end
 
 local filter_buffers = function(opts, unfiltered)
-  local curtab_bufnrs = {}
-
   local excluded = {}
   local bufnrs = vim.tbl_filter(function(b)
     if 1 ~= vim.fn.buflisted(b) then
@@ -17,9 +15,6 @@ local filter_buffers = function(opts, unfiltered)
       excluded[b] = true
     end
     if opts.ignore_current_buffer and b == vim.api.nvim_get_current_buf() then
-      excluded[b] = true
-    end
-    if opts.current_tab_only and not curtab_bufnrs[b] then
       excluded[b] = true
     end
     if opts.no_term_buffers and utils.is_term_buffer(b) then

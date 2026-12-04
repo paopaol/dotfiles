@@ -4,9 +4,10 @@ ZSH_THEME="gozilla"
 
 plugins=(
   zsh-autosuggestions
-  zsh-syntax-highlighting
   git
   zoxide
+  # zsh-syntax-highlighting 必须最后加载，否则 zle hook 会被后续插件覆盖
+  zsh-syntax-highlighting
 )
 
 source $ZSH/oh-my-zsh.sh

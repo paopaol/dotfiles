@@ -42,8 +42,6 @@ return {
 
   { "matveyt/vim-qmake", ft = "pro" },
 
-  { "rafamadriz/friendly-snippets", branch = "main" },
-
   {
     "p00f/clangd_extensions.nvim",
     ft = { "c", "cpp" },

@@ -9,50 +9,29 @@ lang_conf["markdown.pandoc"] = { "```", "```" }
 
 M.lang_conf = lang_conf
 
+-- 调用 usercmd.lua 里按行范围定义的格式化命令
+local function format_command(name)
+  return function(opts)
+    vim.cmd(("%d,%d%s"):format(opts.line1, opts.line2, name))
+  end
+end
+
 M.format_options = {
   c = {
-    format = clang_format_region,
+    format = format_command("ClangFormatRegion"),
     language_code = "c",
   },
   cpp = {
-    format = clang_format_region,
+    format = format_command("ClangFormatRegion"),
     language_code = "cpp",
   },
   json = {
-    format = json_format_region,
+    format = format_command("JsonFormatRegion"),
     language_code = "json",
   },
   xml = {
-    format = xml_format_region,
+    format = format_command("XmlFormatRegion"),
     language_code = "xml",
-  },
-  lua = {
-    format = { "lua" },
-    language_code = "lua",
-  },
-  haskell = {
-    format = { "ghc" },
-    language_code = "haskell",
-  },
-  js = {
-    format = { "node" },
-    language_code = "js",
-  },
-  ocaml = {
-    format = { "ocamlc" },
-    language_code = "ocaml",
-  },
-  python = {
-    format = { "python3" },
-    language_code = { "python", "py" },
-  },
-  ruby = {
-    format = { "ruby" },
-    language_code = "ruby",
-  },
-  rust = {
-    format = { "rustc" },
-    language_code = "rust",
   },
 }
 

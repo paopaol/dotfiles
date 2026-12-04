@@ -230,9 +230,9 @@ wk.add({
 
 wk.add({
   { "<leader>b",  group = "buffer" },
-  { "<leader>bd", jz.close_current_buffer,   desc = "nest buffer",     mode = "n" },
+  { "<leader>bd", jz.close_current_buffer,   desc = "delete buffer",   mode = "n" },
   { "<leader>bk", jz.close_current_buffer,   desc = "buffer kill",     mode = "n" },
-  { "<leader>bn", command("BufSurfForward"), desc = "nest buffer",     mode = "n" },
+  { "<leader>bn", command("BufSurfForward"), desc = "next buffer",     mode = "n" },
   { "<leader>bp", command("BufSurfBack"),    desc = "prev buffer",     mode = "n" },
   { "<leader>bK", jz.delete_other_buffers,   desc = "buffer kill",     mode = "n" },
   { "<leader>bb", search.buffers,            desc = "buffer list",     mode = "n" },
@@ -315,7 +315,7 @@ wk.add({
   { "<leader>as", command("Sidekick cli send"), desc = "发送" },
   { "<leader>af", command('Sidekick cli send msg="{file}"'), desc = "文件" },
   { "<leader>at", command('Sidekick cli send msg="{this}"'), desc = "this" },
-  { "<leader>at", command('Sidekick cli send msg="{selection}"'), desc = "selection", mode = "nv" },
+  { "<leader>at", command('Sidekick cli send msg="{selection}"'), desc = "selection", mode = "v" },
 })
 
 wk.add({

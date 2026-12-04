@@ -45,7 +45,14 @@ M.format_region = function()
     return
   end
 
-  defaults.format_options[lang_code].format({ line1 = linenr_from + 1, line2 = linenr_until - 1 })
+  local entry = defaults.format_options[lang_code]
+  if not entry then
+    vim.fn.setpos(".", currnet_pos)
+    print("Unsupported language: " .. lang_code)
+    return
+  end
+
+  entry.format({ line1 = linenr_from + 1, line2 = linenr_until - 1 })
 
   vim.fn.setpos(".", currnet_pos)
 end

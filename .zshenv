@@ -11,6 +11,7 @@ PATH="${(j.:.)path_dirs}"
 . "$HOME/.cargo/env"
 
 export CLAUDE_CODE_EFFORT_LEVEL=max
-export TERM=xterm-256color
-export COLORTERM=truecolor
+# tmux 内 TERM 由 tmux 设置为 tmux-256color，不要覆盖
+export TERM=${TERM:-xterm-256color}
+export COLORTERM=${COLORTERM:-truecolor}
 export ALACRITTY_WSL2_FIX=true

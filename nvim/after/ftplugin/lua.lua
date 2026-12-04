@@ -1,5 +1,5 @@
 vim.bo.shiftwidth = 2
-vim.o.tabstop = 2
+vim.opt_local.tabstop = 2
 vim.bo.expandtab = true
 
 vim.treesitter.start()

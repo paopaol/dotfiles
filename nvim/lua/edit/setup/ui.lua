@@ -30,7 +30,7 @@ return {
           always_show_bufferline = true,
           offsets = {
             {
-              filetype = "NvimTree",
+              filetype = "neo-tree",
               text = "File Explorer",
               highlight = "Directory",
               text_align = "left",
@@ -91,7 +91,7 @@ return {
 
   { "paopaol/messages.nvim", event = "VeryLazy", config = true },
 
-  { "windwp/nvim-ts-autotag", event = "VeryLazy" },
+  { "windwp/nvim-ts-autotag", event = "VeryLazy", opts = { filetypes = { "html", "xml" } } },
 
   {
     "jinh0/eyeliner.nvim",
