@@ -166,10 +166,16 @@ M.open_with_explorer = function()
 end
 
 M.extract = function()
-  local r = vim.lsp.util.make_given_range_params()
-  local line1 = r.range.start.line + 1
-  local line2 = r.range["end"].line + 1
-  vim.lsp.buf.code_action({ range = { start = { line1, 0 }, ["end"] = { line2, 0 } } })
+  local start = vim.fn.getpos("'<")
+  local finish = vim.fn.getpos("'>")
+  local end_line = vim.api.nvim_buf_get_lines(0, finish[2] - 1, finish[2], false)[1] or ""
+  local end_col = math.min(finish[3], #end_line)
+  vim.lsp.buf.code_action({
+    range = {
+      start = { start[2], start[3] - 1 },
+      ["end"] = { finish[2], end_col - 1 },
+    },
+  })
 end
 
 return M

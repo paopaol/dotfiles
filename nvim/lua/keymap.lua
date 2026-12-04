@@ -277,7 +277,7 @@ wk.add({
   { "<leader>gb", command("Git blame"), desc = "git blame",  mode = "n" },
   { "<leader>gd", search.git_diff,      desc = "git diff",   mode = "n" },
   { "<leader>gg", command("Neogit"),    desc = "git status", mode = "n" },
-  { "<leader>gl", command("tab Gclog"), desc = "git log",    mode = "n" },
+  { "<leader>gl", command("Neogit log"), desc = "git log",    mode = "n" },
   { "<leader>gp", command("Git push"),  desc = "git push",   mode = "n" },
 })
 
