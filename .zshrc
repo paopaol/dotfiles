@@ -40,3 +40,12 @@ k9() {
     --preview='ps -o pid,ppid,user,pcpu,pmem,etime,args -p {1}' | awk '{print $1}')
   [[ -n $pids ]] && kill -9 ${(f)pids}
 }
+
+# 交互式运行：fd 列出当前目录及子目录的可执行文件，fzf 选择后追加参数执行
+run() {
+  local exe args
+  exe=$(fd -t x -t f | fzf --header='Enter 选择，随后可输入命令行参数') || return
+  [[ -n $exe ]] || return
+  read -r "args?参数（留空直接执行）: "
+  eval "./${(q)exe} ${args}"
+}
