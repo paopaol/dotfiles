@@ -18,7 +18,7 @@ return {
         options = {
           buffer_close_icon = "X",
           view = "multiwindow",
-          themable = false,
+          themable = true,
           numbers = "ordinal",
           custom_filter = function(buf, buf_nums)
             return vim.bo[buf].filetype ~= "qf"

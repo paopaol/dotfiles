@@ -1,2 +1,2 @@
-vim.opt.background = "dark"
-vim.cmd.colorscheme("dracula")
+vim.opt.background = "light"
+vim.cmd.colorscheme("quietlight")
