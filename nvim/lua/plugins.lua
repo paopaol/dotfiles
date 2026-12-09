@@ -110,7 +110,7 @@ require("lazy").setup({
 
   { "AndrewRadev/linediff.vim", event = "VeryLazy" },
 
-  { "thinca/vim-qfreplace", event = "VeryLazy" },
+  { "stevearc/quicker.nvim", ft = "qf", opts = {} },
 
   { "akinsho/git-conflict.nvim", event = "VeryLazy", version = "*", config = true },
 
