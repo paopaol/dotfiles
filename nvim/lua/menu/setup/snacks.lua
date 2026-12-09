@@ -1,3 +1,7 @@
+-- Rio 实现了 kitty 图形协议，但 snacks 的终端检测只认 kitty/ghostty/wezterm，
+-- 用 kitty 条目覆盖（tmux 下的 passthrough 包装由 snacks 自动处理）
+vim.env.SNACKS_KITTY = "1"
+
 local jz_layout = {
   backdrop = false,
   width = 0.99,
@@ -102,6 +106,11 @@ local function disable_list_pause(opts)
 end
 
 return {
+  dashboard = {},
+  image = {},
+  input = {},
+  notifier = {},
+  statuscolumn = {},
   picker = {
     -- 自定义 action 需注册在 actions 里、键位用字符串引用（直接写函数拿到的是 Window 对象）
     actions = {

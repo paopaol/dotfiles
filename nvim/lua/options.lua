@@ -14,10 +14,10 @@ vim.o.sidescrolloff = 1
 vim.o.colorcolumn = "80"
 vim.o.termguicolors = true
 vim.o.autowriteall = true
-vim.o.relativenumber = true
+vim.o.relativenumber = false
+vim.o.number = true
 vim.o.fileencodings = "ucs-bom,utf-8,gb2312,gb18030,gbk,cp936,latin1"
 vim.o.fileformats = "unix,dos,mac"
-vim.o.number = true
 vim.o.autoread = true
 vim.o.hlsearch = false
 vim.o.wrap = false
@@ -58,4 +58,16 @@ if vim.fn.has("win32") == 0 then
       ["*"] = require("vim.ui.clipboard.osc52").paste("*"),
     },
   }
+end
+
+if vim.g.neovide then
+  -- 1. 缩短滚动动画时间（核心）：默认 0.3 太拖沓，调到 0.08~0.12 会非常跟手且减少视觉残影
+  vim.g.neovide_scroll_animation_length = 0.1
+
+  -- 2. 强制锁定高刷新率并开启垂直同步（防止双显卡切换时掉帧）
+  vim.g.neovide_refresh_rate = 60 -- 如果是高刷屏请改为 120 或 144
+  vim.g.neovide_no_idle = true    -- 防止在连续按键时进入低功耗休眠降帧
+
+  -- 3. 限制超远距离滚动的动画跨度：跨屏跳转时直接切过去，避免长距离快速滑屏带来的眼花
+  vim.g.neovide_scroll_animation_far_lines = 1
 end
